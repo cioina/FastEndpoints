@@ -1,0 +1,11 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+    <ItemGroup>
+        <PackageReference Include="RichardSzalay.MockHttp"/>
+    </ItemGroup>
+
+    <ItemGroup>
+        <ProjectReference Include="..\..\..\TestHarness\Web\Web.csproj"/>
+    </ItemGroup>
+
+</Project>

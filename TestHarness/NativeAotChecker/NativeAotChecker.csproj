@@ -1,0 +1,41 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+    <PropertyGroup>
+        <TargetFramework>net10.0</TargetFramework>
+        <Nullable>enable</Nullable>
+        <ImplicitUsings>enable</ImplicitUsings>
+        <NoDefaultLaunchSettingsFile>true</NoDefaultLaunchSettingsFile>
+        <InvariantGlobalization>true</InvariantGlobalization>
+        <PublishAot>true</PublishAot>
+        <IsPackable>false</IsPackable>
+
+        <GenerateSerializerContexts>true</GenerateSerializerContexts>
+        <SerializerContextOutputPath>Generated/SerializerCtx</SerializerContextOutputPath>
+
+        <ExportOpenApiDocs>true</ExportOpenApiDocs>
+        <OpenApiExportPath>wwwroot/openapi</OpenApiExportPath>
+    </PropertyGroup>
+
+    <Import Project="..\..\Src\Generator\FastEndpoints.Generator.targets"/><!-- only needed for project references -->
+    <Import Project="..\..\Src\OpenApi\FastEndpoints.OpenApi.targets"/><!-- only needed for project references -->
+
+    <ItemGroup>
+        <None Remove="NativeAotChecker.csproj.DotSettings"/>
+        <Content Remove="aot\**"/>
+        <None Remove="aot\**"/>
+    </ItemGroup>
+
+    <ItemGroup>
+        <!-- <PackageReference Include="FastEndpoints" VersionOverride="7.3.0-beta.13"/> -->
+        <!-- <PackageReference Include="FastEndpoints.Generator" VersionOverride="7.3.0-beta.13" PrivateAssets="all" IncludeAssets="runtime; build; native; contentfiles; analyzers; buildtransitive"/> -->
+        <!-- <PackageReference Include="FastEndpoints.Security" VersionOverride="7.3.0-beta.13"/> -->
+        <PackageReference Include="Scalar.AspNetCore"/>
+
+        <ProjectReference Include="..\..\Src\Generator\FastEndpoints.Generator.csproj" OutputItemType="Analyzer" ReferenceOutputAssembly="false"/>
+        <ProjectReference Include="..\..\Src\Library\FastEndpoints.csproj"/>
+        <ProjectReference Include="..\..\Src\Security\FastEndpoints.Security.csproj"/>
+        <ProjectReference Include="..\..\Src\OpenApi\FastEndpoints.OpenApi.csproj"/>
+        <ProjectReference Include="..\Sandbox\Contracts\Contracts.csproj"/>
+    </ItemGroup>
+
+</Project>
